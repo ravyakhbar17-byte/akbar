@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Confession</title>
+  <style>
+    :root {
+      --heart-size: 120px;
+      --heart-color: #ff302f;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+      z-index: 10;
+      position: relative;
+    }
+
+    .button {
+      padding: 15px 30px;
+      font-size: 20px;
+      cursor: pointer;
+      background: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .button:hover {
+      background: #ff302f;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Heart shape with better alignment */
+    .heart-shape {
+      position: relative;
+      width: var(--heart-size);
+      height: var(--heart-size);
+      margin: 0 auto;
+      transform: rotate(45deg);
+      background-color: var(--heart-color);
+      box-shadow: 0 4px 20px rgba(255, 48, 47, 0.5);
+    }
+    
+    .heart-shape:before,
+    .heart-shape:after {
+      content: '';
+      width: var(--heart-size);
+      height: var(--heart-size);
+      position: absolute;
+      border-radius: 50%;
+      background-color: var(--heart-color);
+    }
+    
+    .heart-shape:before {
+      bottom: 0px;
+      left: -50%;
+    }
+    
+    .heart-shape:after {
+      top: -50%;
+      right: 0px;
+    }
+
+    .love-text {
+      margin-top: 30px;
+      font-size: 48px;
+      font-weight: bold;
+      color: #ff302f;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    /* Floating hearts in background */
+    .floating-hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+    
+    .floating-heart {
+      position: absolute;
+      opacity: 0.3;
+      background-color: #ff302f;
+    }
+    
+    .floating-heart:before,
+    .floating-heart:after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: #ff302f;
+    }
+    
+    .floating-heart:before {
+      top: -50%;
+      left: 0;
+    }
+    
+    .floating-heart:after {
+      top: 0;
+      left: 50%;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: rotate(45deg) scale(1);
+      }
+      50% {
+        transform: rotate(45deg) scale(1.1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) rotate(45deg);
+      }
+      50% {
+        transform: translateY(-15px) rotate(45deg);
+      }
+    }
+
+    #heartContainer.show .heart-shape {
+      animation: pulse 1s infinite, float 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+  
+  <div class="container">
+    <h1 id="title">Tekan tombol dibawah ini!</h1>
+
+    <button id="revealButton" class="button">Klik</button>
+
+    <div id="heartContainer" class="hidden">
+      <div class="heart-shape"></div>
+      <p class="love-text">AHAHAHAHA</p>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('revealButton');
+    const heartContainer = document.getElementById('heartContainer');
+    const title = document.getElementById('title');
+    const floatingHearts = document.getElementById('floatingHearts');
+
+    // Create floating hearts in background
+    function createFloatingHearts() {
+      for (let i = 0; i < 15; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('floating-heart');
+        
+        const size = Math.random() * 20 + 10;
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.top = `${Math.random() * 100}%`;
+        heart.style.animation = `float ${6 + Math.random() * 4}s infinite ease-in-out`;
+        heart.style.opacity = `${0.1 + Math.random() * 0.2}`;
+        heart.style.animationDelay = `${Math.random() * 5}s`;
+        heart.style.transform = `rotate(45deg)`;
+        
+        floatingHearts.appendChild(heart);
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      heartContainer.classList.remove('hidden');
+      heartContainer.classList.add('show');
+      btn.classList.add('hidden');
+      title.classList.add('hidden');
+    });
+
+    // Initialize floating hearts
+    createFloatingHearts();
+  </script>
+</body>
+</html>
